@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A perfume or accessory product sold in the store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "image": { "type": "string" },
+        "images": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" },
+        "stock": { "type": "number" },
+        "sizes": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sizeUnit": { "type": "string" },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "image": { "type": "string" }
+            }
+          }
+        },
+        "colors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "name", "category", "price", "image", "description"]
+    },
+    "CartItem": {
+      "title": "Cart Item",
+      "description": "A product in a cart with its quantity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "quantity": { "type": "number" }
+      },
+      "required": ["id", "name", "price", "image", "quantity"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "region": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "address": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/entities/CartItem" }
+        },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerName",
+        "customerPhone",
+        "region",
+        "neighborhood",
+        "address",
+        "paymentMethod",
+        "items",
+        "total",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "General configuration for the store",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "description": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "shippingRates": { 
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "heroVideo": { "type": "string" }
+      },
+      "required": ["siteName", "primaryColor"]
+    }
+  },
+  "firestore": {
+    "/settings/general": {
+      "schema": "SiteSettings",
+      "description": "Store configuration"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products in the store"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders"
+    }
+  }
+}
